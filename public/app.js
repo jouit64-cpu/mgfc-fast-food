@@ -63,6 +63,9 @@ const LS_KEYS = {
   seq: 'mgfc_local_seq_v1'
 };
 
+// Set your live cloud backend URL here once deployed (e.g. 'https://mgfc-fast-food.onrender.com')
+const DEFAULT_CLOUD_URL = '';
+
 const state = {
   view: 'menu',
   adminTab: 'orders',
@@ -78,8 +81,9 @@ const state = {
   adminStats: null,
   adminToken: localStorage.getItem(LS_KEYS.adminToken) || '',
   adminUser: '',
-  serverMode: false, // true when connected to Node.js backend
-  cloudUrl: (localStorage.getItem(LS_KEYS.cloudUrl) || '').replace(/\/+$/, '')
+  serverMode: false, // true when connected to Node.js cloud backend
+  cloudUrl: (localStorage.getItem(LS_KEYS.cloudUrl) || DEFAULT_CLOUD_URL).replace(/\/+$/, ''),
+  lastOrderCount: null
 };
 
 function loadJson(key, fallback) {
@@ -517,13 +521,25 @@ async function placeOrder() {
   const waUrl = buildOrderWhatsAppUrl(createdOrder);
   document.getElementById('successOrderId').textContent = createdOrder.id;
   document.getElementById('successOrderTotal').textContent = `Rs. ${createdOrder.total}`;
-  document.getElementById('successWaLink').href = waUrl;
+  const waBtn = document.getElementById('successWaLink');
+  waBtn.href = waUrl;
+  waBtn.textContent = state.serverMode
+    ? '💬 واٹس ایپ پر آرڈر میسج کھولیں'
+    : '💬 ابھی واٹس ایپ پر آرڈر بھیجیں (ضروری!)';
+  const modalNote = document.querySelector('#successModal p');
+  if (modalNote) {
+    modalNote.textContent = state.serverMode
+      ? 'آپ کا آرڈر آن لائن کلاؤڈ ہسٹری میں محفوظ ہو چکا ہے۔'
+      : 'اپنا آرڈر کنفرم کرنے کے لیے نیچے سبز بٹن دبا کر واٹس ایپ پر بھیجیں۔';
+  }
   document.getElementById('successModal').classList.remove('hidden');
 
-  // Auto open WhatsApp inside browser/APK shortly after confirmation
-  setTimeout(() => {
-    try { openExternal(waUrl); } catch {}
-  }, 500);
+  // Inside native Android/iOS WebView, open WhatsApp directly without browser popup blocking
+  if (window.MGFCNative && typeof window.MGFCNative.openExternal === 'function') {
+    setTimeout(() => {
+      try { window.MGFCNative.openExternal(waUrl); } catch {}
+    }, 350);
+  }
 }
 
 function renderLocalOrders() {
@@ -1199,3 +1215,19 @@ if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || wi
 if (window.location.pathname.startsWith('/admin')) {
   switchView('admin');
 }
+
+// Auto-refresh Admin Order History every 15s when connected to cloud server
+setInterval(async () => {
+  if (state.view === 'admin' && state.serverMode && state.adminToken && state.adminToken !== 'local-session') {
+    const prevCount = state.lastOrderCount;
+    const ok = await loadAdminDashboard();
+    if (ok) {
+      const nextCount = state.adminOrders.length;
+      if (prevCount !== null && nextCount > prevCount) {
+        showToast('🔔 نیا آرڈر آ گیا ہے!');
+      }
+      state.lastOrderCount = nextCount;
+    }
+  }
+}, 15000);
+
