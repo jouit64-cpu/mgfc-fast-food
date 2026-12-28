@@ -3,7 +3,7 @@
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/jouit64-cpu/mgfc-fast-food)
 
 ## براہِ راست ڈاؤنلوڈ
-- **Android APK:** `MGFC-Fast-Food.apk` (آپ کے اصل لوگو کے ساتھ، WhatsApp اور EasyPaisa سپورٹ کے ساتھ) — [Releases سے ڈاؤنلوڈ کریں](https://github.com/jouit64-cpu/mgfc-fast-food/releases/latest)
+- **Android APK:** `MGFC-Fast-Food.apk` (آپ کے اصل لوگو کے ساتھ، WhatsApp اور EasyPaisa سپورٹ کے ساتھ) — [Releases سے ڈاؤنلوڈ کریں](https://github.com/jouit64-cpu/mgfc-fast-food/raw/main/MGFC-Fast-Food.apk)
 - **iOS (iPhone) پروجیکٹ:** [jouit64-cpu/mgfc-fast-food-ios](https://github.com/jouit64-cpu/mgfc-fast-food-ios)
 
 ## 1-کلک آن لائن لائیو کرنے کا طریقہ (Render.com — مفت)
