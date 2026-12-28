@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MGFC Food" />
+  <meta name="description" content="MGFC Fast Food — ایم جی ایف سی فاسٹ فوڈ آن لائن آرڈر، ایزی پیسہ اور واٹس ایپ سروس" />
+  <meta property="og:title" content="MGFC Fast Food | ایم جی ایف سی فاسٹ فوڈ" />
+  <meta property="og:description" content="زنگر برگر، شوارما، پراٹھا رول، نان پیزا اور نگٹس — آن لائن آرڈر کریں، واٹس ایپ اور ایزی پیسہ (03051685287 - نبیل احمد)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jouit64-cpu.github.io/mgfc-fast-food/" />
+  <meta property="og:image" content="https://jouit64-cpu.github.io/mgfc-fast-food/assets/hero.jpg" />
+  <title>MGFC Fast Food | ایم جی ایف سی فاسٹ فوڈ</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png" />
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/apple-touch-icon-167.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/apple-touch-icon-152.png" />
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/apple-touch-icon-120.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group" id="brandHomeBtn">
+        <img src="assets/logo-opt.png" alt="MGFC Fast Food Logo" class="brand-logo" />
+        <div class="brand-title">
+          <strong id="headerName">ایم جی ایف سی فاسٹ فوڈ</strong>
+          <div class="brand-meta">
+            <span class="status-dot" id="openDot"></span>
+            <span id="openLabel">ابھی کھلا ہے</span>
+            <span>•</span>
+            <span class="ltr" id="headerPhone">03051685287</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a id="headerWaBtn" class="icon-btn hide-mobile" target="_blank" rel="noopener">
+          <span>واٹس ایپ</span>
+        </a>
+        <button class="icon-btn" id="openAdminBtn" type="button">
+          <span class="hide-mobile">ایڈمن</span>
+          <span>🔐</span>
+        </button>
+        <button class="icon-btn primary-cart" id="openCartBtn" type="button">
+          <span>کارٹ</span>
+          <span class="cart-badge" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <div class="container nav-tabs-inner">
+        <button class="nav-tab active" data-view="menu" type="button">🍔 مینو و آرڈر</button>
+        <button class="nav-tab" data-view="track" type="button">🔎 آرڈر ٹریک کریں</button>
+        <button class="nav-tab" data-view="payment" type="button">💚 ایزی پیسہ و رابطہ</button>
+        <button class="nav-tab" data-view="admin" type="button">📊 ایڈمن ہسٹری (لاگ ان)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- MENU VIEW -->
+    <section id="view-menu">
+      <div class="hero">
+        <img src="assets/hero.jpg" alt="MGFC Fast Food Feast" class="hero-bg" />
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <div class="hero-left">
+            <div class="hero-kicker">MGFC FAST FOOD • FRESH &amp; HOT</div>
+            <h1 class="hero-title" id="heroTitle">ایم جی ایف سی فاسٹ فوڈ</h1>
+            <p class="hero-subtitle" id="heroSub">زنگر، شوارما، پراٹھا رول اور نان پیزا — تازہ تیار شدہ، سیدھا واٹس ایپ پر آرڈر کریں!</p>
+            <div class="hero-buttons">
+              <button class="btn btn-brand" id="scrollToMenuBtn" type="button">ابھی آرڈر کریں</button>
+              <a class="btn btn-wa" id="heroWaBtn" target="_blank" rel="noopener">واٹس ایپ پر بات کریں</a>
+              <a class="btn btn-outline" href="MGFC-Fast-Food.apk" id="downloadApkBtn" download>📱 APK ڈاؤنلوڈ</a>
+            </div>
+          </div>
+          <div class="hero-payment-card">
+            <small>ایزی پیسہ / واٹس ایپ</small>
+            <div class="ep-num ltr" id="heroEpNum">03051685287</div>
+            <div class="ep-name" id="heroEpName">نام: نبیل احمد</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-strip">
+        <div class="info-pill">
+          <div class="info-pill-icon">⚡</div>
+          <div>
+            <strong>تیز ڈیلیوری</strong>
+            <span id="infoDeliveryTime">25 - 35 منٹ</span>
+          </div>
+        </div>
+        <div class="info-pill">
+          <div class="info-pill-icon">💬</div>
+          <div>
+            <strong>فوری واٹس ایپ آرڈر</strong>
+            <span class="ltr" id="infoWaNum">03051685287</span>
+          </div>
+        </div>
+        <div class="info-pill">
+          <div class="info-pill-icon">💚</div>
+          <div>
+            <strong>ایزی پیسہ و کیش</strong>
+            <span id="infoEpName">نبیل احمد</span>
+          </div>
+        </div>
+        <div class="info-pill">
+          <div class="info-pill-icon">☁️</div>
+          <div>
+            <strong>آٹو ہسٹری سیو</strong>
+            <span>بغیر فائر بیس کے</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sync-strip">
+        <span class="sync-badge" id="syncStatusBadge">● چیک ہو رہا ہے...</span>
+        <span id="syncHint">ہر آرڈر خودکار سیو ہو کر واٹس ایپ پر بھیجا جائے گا</span>
+      </div>
+
+      <div class="menu-controls" id="menuStart">
+        <div class="category-chips" id="categoryChips">
+          <button class="chip active" data-cat="all" type="button">سب آئٹمز (14)</button>
+          <button class="chip" data-cat="burgers" type="button">🍔 برگر</button>
+          <button class="chip" data-cat="shawarma" type="button">🌯 شوارما و رول</button>
+          <button class="chip" data-cat="pizza" type="button">🍕 نان پیزا</button>
+          <button class="chip" data-cat="sides" type="button">🍟 نگٹس و سوس</button>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="menuSearch" placeholder="آئٹم تلاش کریں... (مثلاً زنگر، شوارما)" />
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+
+      <!-- Website Showcase: Why Choose MGFC -->
+      <section class="web-section">
+        <div class="web-section-head">
+          <h2>ایم جی ایف سی فاسٹ فوڈ ہی کیوں؟</h2>
+          <p>ہر آرڈر تازہ، گرما گرم اور معیاری مصالحوں کے ساتھ تیار کیا جاتا ہے</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🔥</div>
+            <h3>تازہ اور گرما گرم</h3>
+            <p>زنگر، شوارما، پراٹھا رول اور نان پیزا آرڈر ملتے ہی تازہ تیار ہوتے ہیں۔</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🛵</div>
+            <h3>تیز ڈیلیوری سروس</h3>
+            <p>25 سے 35 منٹ میں آپ کے دروازے پر گرم اور محفوظ ڈیلیوری۔</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💚</div>
+            <h3>آسان ادائیگی</h3>
+            <p>کیش آن ڈیلیوری یا ایزی پیسہ (<span class="ltr">03051685287</span> — نبیل احمد) دونوں سہولتیں موجود۔</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="about-card">
+        <div class="about-logo-col">
+          <img src="assets/logo-opt.png" alt="MGFC Fast Food" class="about-logo" />
+        </div>
+        <div class="about-text">
+          <div class="hero-kicker" style="color:var(--brand);">ABOUT MGFC FAST FOOD</div>
+          <h2>ہمارے بارے میں</h2>
+          <p>
+            <strong>ایم جی ایف سی فاسٹ فوڈ (MGFC Fast Food)</strong> میں آپ کو بہترین ذائقہ، مناسب قیمت اور صاف ستھرا کھانا ملتا ہے۔ ہمارا مقصد ہے کہ آپ اپنے موبائل سے صرف ایک کلک میں واٹس ایپ پر آرڈر کریں اور گھر بیٹھے مزیدار کھانے کا لطف اٹھائیں۔
+          </p>
+          <div class="hero-buttons">
+            <a href="MGFC-Fast-Food.apk" class="btn btn-dark btn-sm" download>🤖 Android APK ڈاؤنلوڈ</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.querySelector('[data-view=payment]').click();">🍎 iPhone میں انسٹال کریں</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- iPhone & Android App Install Strip -->
+      <section class="ios-install-banner" id="iphoneInstallBox">
+        <div>
+          <h3>🍎 iPhone میں MGFC Fast Food ایپ انسٹال کریں</h3>
+          <p>بغیر App Store کے: یہ ویب سائٹ <strong>Safari</strong> میں کھولیں ← <strong>Share (⬆️)</strong> ← <strong>Add to Home Screen</strong> ← <strong>Add</strong>۔ آپ کے لوگو کے ساتھ ایپ فوراً iPhone پر آ جائے گی!</p>
+        </div>
+        <a id="bannerWaBtn" class="btn btn-wa btn-sm" href="https://wa.me/923051685287" target="_blank" rel="noopener">💬 واٹس ایپ مدد</a>
+      </section>
+    </section>
+
+    <!-- TRACK ORDER VIEW -->
+    <section id="view-track" class="hidden">
+      <div class="panel">
+        <h2>اپنا آرڈر ٹریک کریں</h2>
+        <p class="panel-sub">آرڈر نمبر (مثلاً <span class="ltr">MGFC-1001</span>) درج کر کے لائیو سٹیٹس دیکھیں۔</p>
+        <form id="trackForm" class="form-grid">
+          <div class="field">
+            <label for="trackId">آرڈر نمبر</label>
+            <input id="trackId" class="ltr" placeholder="MGFC-1001" required />
+          </div>
+          <div class="field">
+            <label for="trackPhone">فون نمبر (اختیاری)</label>
+            <input id="trackPhone" class="ltr" placeholder="03001234567" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <button type="submit" class="btn btn-brand">سٹیٹس دیکھیں</button>
+          </div>
+        </form>
+        <div id="trackResult"></div>
+      </div>
+
+      <div class="panel">
+        <h2>آپ کے حالیہ آرڈرز (اس موبائل سے)</h2>
+        <p class="panel-sub">اس ڈیوائس پر کیے گئے آپ کے آرڈرز یہاں محفوظ رہتے ہیں۔</p>
+        <div id="myLocalOrders"></div>
+      </div>
+    </section>
+
+    <!-- PAYMENT & CONTACT VIEW -->
+    <section id="view-payment" class="hidden">
+      <div class="panel">
+        <h2>ایزی پیسہ ادائیگی اور رابطہ</h2>
+        <p class="panel-sub">آپ کیش آن ڈیلیوری یا ایزی پیسہ دونوں طریقوں سے ادائیگی کر سکتے ہیں۔</p>
+
+        <div class="ep-box">
+          <strong>💚 ایزی پیسہ اکاؤنٹ کی تفصیلات</strong>
+          <div class="ep-box-row">
+            <div>
+              <div style="font-size:19px;font-weight:800;" class="ltr" id="payEpNum">03051685287</div>
+              <div id="payEpName">اکاؤنٹ کا نام: نبیل احمد (Nabeel Ahmed)</div>
+            </div>
+            <button type="button" class="btn btn-wa btn-sm" id="copyEpMainBtn">نمبر کاپی کریں</button>
+          </div>
+          <p style="margin:8px 0 0;color:#065f46;font-size:12px;">
+            پیسے بھیجنے کے بعد ٹرانزیکشن آئی ڈی (TID) آرڈر فارم میں لکھیں یا واٹس ایپ پر اسکرین شاٹ بھیج دیں۔
+          </p>
+        </div>
+
+        <div class="hero-buttons">
+          <a id="contactWaBtn" class="btn btn-wa" target="_blank" rel="noopener">💬 واٹس ایپ میسج کریں</a>
+          <a id="contactCallBtn" class="btn btn-dark">📞 کال کریں (<span class="ltr">03051685287</span>)</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>🍎 iPhone / iPad میں ایپ انسٹال کریں (iOS)</h2>
+        <p class="panel-sub">آئی فون پر بغیر App Store کے <strong>MGFC Fast Food</strong> کو ہوم اسکرین پر ایپ کی طرح لگائیں:</p>
+        <ol style="margin:0;padding-right:20px;font-size:14px;line-height:1.9;">
+          <li>یہ ویب پیج <strong>Safari</strong> براؤزر میں کھولیں۔</li>
+          <li>نیچے <strong>Share (⬆️)</strong> آئیکون پر کلک کریں۔</li>
+          <li><strong>Add to Home Screen</strong> منتخب کر کے <strong>Add</strong> دبا دیں۔</li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h2>آن لائن کلاؤڈ ہسٹری سیٹ اپ (آپشنل — APK کے لیے)</h2>
+        <p class="panel-sub">
+          جب آپ ویب پیج آن لائن ہوسٹ کر لیں (بغیر فائر بیس کے)، تو اس کا URL یہاں لگا کر APK کو ویب سرور کے ساتھ کنیکٹ کر سکتے ہیں۔
+        </p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cloudServerInput">آن لائن سرور URL</label>
+            <input id="cloudServerInput" class="ltr" placeholder="https://mgfc-fast-food.onrender.com" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-dark" id="saveCloudUrlBtn">محفوظ اور چیک کریں</button>
+          </div>
+        </div>
+        <div id="cloudCheckMsg" style="font-size:13px;color:var(--muted);"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="view-admin" class="hidden">
+      <!-- Login Form -->
+      <div class="panel" id="adminLoginPanel" style="max-width:440px;margin:20px auto;">
+        <div style="text-align:center;margin-bottom:14px;">
+          <img src="assets/logo-opt.png" alt="MGFC" style="width:68px;height:68px;border-radius:50%;margin:0 auto 8px;border:2px solid var(--brand);" />
+          <h2 style="margin:0;">ایڈمن لاگ ان</h2>
+          <p class="panel-sub" style="margin:4px 0 0;">جہاں مرضی بیٹھ کر آرڈر ہسٹری، سیل اور مینو کنٹرول کریں</p>
+        </div>
+        <form id="adminLoginForm">
+          <div class="field">
+            <label for="adminUserInput">یوزرنیم (Username)</label>
+            <input id="adminUserInput" class="ltr" placeholder="admin" required autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="adminPassInput">پاس ورڈ (Password)</label>
+            <input id="adminPassInput" type="password" class="ltr" placeholder="••••••••" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-brand" style="width:100%;">لاگ ان کریں</button>
+        </form>
+        <div id="adminLoginError" style="color:var(--brand);font-size:13px;margin-top:10px;text-align:center;"></div>
+        <div style="margin-top:14px;padding:10px;background:var(--bg);border-radius:10px;font-size:12px;color:var(--muted);text-align:center;">
+          ڈیفالٹ لاگ ان: <strong class="ltr">admin</strong> / <strong class="ltr">mgfc1234</strong><br />
+          لاگ ان کے بعد پاس ورڈ تبدیل کر سکتے ہیں۔
+        </div>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div id="adminDashboardPanel" class="hidden">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0;">ایم جی ایف سی — ایڈمن ڈیش بورڈ</h2>
+              <small style="color:var(--muted);" id="adminModeInfo">لاگ ان: admin</small>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" id="adminRefreshBtn" type="button">🔄 ریفریش</button>
+              <button class="btn btn-wa btn-sm" id="adminCsvBtn" type="button">📥 CSV ڈاؤنلوڈ</button>
+              <button class="btn btn-dark btn-sm" id="adminLogoutBtn" type="button">لاگ آؤٹ</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <small>آج کے آرڈرز</small>
+              <strong id="kpiTodayOrders">0</strong>
+            </div>
+            <div class="kpi-card accent">
+              <small>پینڈنگ آرڈرز</small>
+              <strong id="kpiPendingOrders">0</strong>
+            </div>
+            <div class="kpi-card green">
+              <small>آج کی سیل (PKR)</small>
+              <strong id="kpiTodayRevenue">Rs. 0</strong>
+            </div>
+            <div class="kpi-card">
+              <small>کل سیل (PKR)</small>
+              <strong id="kpiTotalRevenue">Rs. 0</strong>
+            </div>
+          </div>
+
+          <div class="admin-subtabs">
+            <button class="chip active" data-admin-tab="orders" type="button">📋 آرڈر ہسٹری</button>
+            <button class="chip" data-admin-tab="menu" type="button">🍔 مینو و ریٹس</button>
+            <button class="chip" data-admin-tab="settings" type="button">⚙️ سیٹنگز</button>
+            <button class="chip" data-admin-tab="security" type="button">🔐 پاس ورڈ</button>
+          </div>
+
+          <!-- Subtab: Orders -->
+          <div id="admin-tab-orders">
+            <div class="form-grid" style="margin-bottom:12px;">
+              <div class="field" style="margin:0;">
+                <input id="adminOrderSearch" placeholder="تلاش: آرڈر نمبر، نام، فون یا TID..." />
+              </div>
+              <div class="field" style="margin:0;">
+                <select id="adminStatusFilter">
+                  <option value="all">تمام سٹیٹس</option>
+                  <option value="pending">پینڈنگ</option>
+                  <option value="confirmed">کنفرم</option>
+                  <option value="preparing">تیار ہو رہا ہے</option>
+                  <option value="delivered">ڈیلیور ہو گیا</option>
+                  <option value="cancelled">کینسل</option>
+                </select>
+              </div>
+              <div class="field" style="margin:0;">
+                <select id="adminDateFilter">
+                  <option value="all">تمام دن</option>
+                  <option value="today">آج</option>
+                  <option value="week">پچھلے 7 دن</option>
+                  <option value="month">پچھلے 30 دن</option>
+                </select>
+              </div>
+            </div>
+            <div id="adminOrdersList"></div>
+          </div>
+
+          <!-- Subtab: Menu Editor -->
+          <div id="admin-tab-menu" class="hidden">
+            <form id="adminMenuForm" class="panel" style="margin-top:0;background:var(--bg);">
+              <h3 style="margin:0 0 10px;font-size:16px;" id="menuFormHeading">نیا آئٹم شامل کریں</h3>
+              <input type="hidden" id="editItemId" />
+              <div class="form-grid">
+                <div class="field">
+                  <label>اردو نام</label>
+                  <input id="editNameUr" placeholder="مثلاً زنگر چیز برگر" required />
+                </div>
+                <div class="field">
+                  <label>انگلش نام</label>
+                  <input id="editNameEn" class="ltr" placeholder="Zinger Cheese Burger" />
+                </div>
+                <div class="field">
+                  <label>قیمت (PKR)</label>
+                  <input id="editPrice" type="number" min="1" placeholder="280" required />
+                </div>
+                <div class="field">
+                  <label>کیٹیگری</label>
+                  <select id="editCategory">
+                    <option value="burgers">برگر</option>
+                    <option value="shawarma">شوارما و رول</option>
+                    <option value="pizza">نان پیزا</option>
+                    <option value="sides">نگٹس و سوس</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>تصویر</label>
+                  <select id="editImage">
+                    <option value="assets/zinger.jpg">زنگر برگر</option>
+                    <option value="assets/shami.jpg">شامی / انڈا برگر</option>
+                    <option value="assets/shawarma.jpg">شوارما</option>
+                    <option value="assets/paratha.jpg">پراٹھا رول</option>
+                    <option value="assets/platter.jpg">پلیٹر شوارما</option>
+                    <option value="assets/pizza.jpg">نان پیزا</option>
+                    <option value="assets/nuggets.jpg">نگٹس</option>
+                    <option value="assets/sauce.jpg">سوس</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>مختصر تفصیل</label>
+                  <input id="editDesc" placeholder="تازہ اور مزیدار..." />
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-brand btn-sm">محفوظ کریں</button>
+                <button type="button" class="btn btn-outline btn-sm" id="resetMenuFormBtn">کینسل</button>
+              </div>
+            </form>
+            <div class="menu-admin-list" id="adminMenuList" style="margin-top:14px;"></div>
+          </div>
+
+          <!-- Subtab: Settings -->
+          <div id="admin-tab-settings" class="hidden">
+            <form id="adminSettingsForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label>ریسٹورنٹ کا نام (اردو)</label>
+                  <input id="setNameUr" />
+                </div>
+                <div class="field">
+                  <label>واٹس ایپ نمبر</label>
+                  <input id="setWaNum" class="ltr" />
+                </div>
+                <div class="field">
+                  <label>ایزی پیسہ نمبر</label>
+                  <input id="setEpNum" class="ltr" />
+                </div>
+                <div class="field">
+                  <label>ایزی پیسہ اکاؤنٹ کا نام</label>
+                  <input id="setEpName" />
+                </div>
+                <div class="field">
+                  <label>ڈیلیوری چارجز (PKR — 0 = فری)</label>
+                  <input id="setDeliveryFee" type="number" min="0" />
+                </div>
+                <div class="field">
+                  <label>ڈیلیوری ٹائم</label>
+                  <input id="setDeliveryTime" />
+                </div>
+              </div>
+              <div class="field">
+                <label>ایڈریس</label>
+                <input id="setAddress" />
+              </div>
+              <div class="field">
+                <label>
+                  <input type="checkbox" id="setIsOpen" style="width:auto;margin-left:6px;" />
+                  ریسٹورنٹ کھلا ہے (آرڈرز وصول کیے جائیں)
+                </label>
+              </div>
+              <button type="submit" class="btn btn-brand">سیٹنگز محفوظ کریں</button>
+            </form>
+          </div>
+
+          <!-- Subtab: Security -->
+          <div id="admin-tab-security" class="hidden">
+            <form id="adminPasswordForm" style="max-width:400px;">
+              <div class="field">
+                <label>نیا یوزرنیم</label>
+                <input id="secNewUser" class="ltr" required />
+              </div>
+              <div class="field">
+                <label>پرانا پاس ورڈ</label>
+                <input id="secOldPass" type="password" class="ltr" required />
+              </div>
+              <div class="field">
+                <label>نیا پاس ورڈ (کم از کم 6 حروف)</label>
+                <input id="secNewPass" type="password" class="ltr" required minlength="6" />
+              </div>
+              <button type="submit" class="btn btn-brand">پاس ورڈ تبدیل کریں</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <strong>MGFC Fast Food • ایم جی ایف سی فاسٹ فوڈ</strong><br />
+    واٹس ایپ / ایزی پیسہ: <span class="ltr">03051685287</span> (نبیل احمد)
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="waFloatBtn" class="wa-float" target="_blank" rel="noopener" title="واٹس ایپ پر آرڈر کریں">💬</a>
+
+  <!-- Floating Cart Summary Bar -->
+  <div id="floatingCartBar" class="floating-cart-bar hidden">
+    <div>
+      <strong id="floatCartText">0 آئٹمز</strong>
+      <small id="floatCartTotal">Rs. 0</small>
+    </div>
+    <span class="btn btn-brand btn-sm" style="pointer-events:none;">آرڈر مکمل کریں ←</span>
+  </div>
+
+  <!-- Cart & Checkout Drawer -->
+  <div id="cartDrawerOverlay" class="drawer-overlay hidden">
+    <div class="drawer" role="dialog" aria-label="کارٹ اور چیک آؤٹ">
+      <div class="drawer-header">
+        <h3>🛒 آپ کا آرڈر کارٹ</h3>
+        <button class="drawer-close" id="closeCartBtn" type="button">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div id="cartItemsContainer"></div>
+
+        <div id="checkoutFormSection" class="hidden" style="margin-top:16px;">
+          <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">آرڈر کی قسم</label>
+          <div class="seg-group" id="orderTypeGroup">
+            <button type="button" class="seg-btn active" data-type="delivery">🛵 ڈیلیوری</button>
+            <button type="button" class="seg-btn" data-type="takeaway">🛍️ ٹیک اوے</button>
+            <button type="button" class="seg-btn" data-type="dine-in">🍽️ ڈائن ان</button>
+          </div>
+
+          <div class="field">
+            <label for="custName">آپ کا نام *</label>
+            <input id="custName" placeholder="مثلاً علی حسن" required />
+          </div>
+          <div class="field">
+            <label for="custPhone">فون / واٹس ایپ نمبر *</label>
+            <input id="custPhone" class="ltr" placeholder="03001234567" required />
+          </div>
+          <div class="field" id="addressFieldWrap">
+            <label for="custAddress">ڈیلیوری ایڈریس *</label>
+            <textarea id="custAddress" rows="2" placeholder="گھر / گلی / محلہ / نزدیکی مشہور جگہ"></textarea>
+          </div>
+          <div class="field">
+            <label for="custNote">خاص ہدایات (اختیاری)</label>
+            <input id="custNote" placeholder="مثلاً زیادہ سپائسی / کیچپ زیادہ" />
+          </div>
+
+          <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">ادائیگی کا طریقہ</label>
+          <div class="seg-group two" id="paymentMethodGroup">
+            <button type="button" class="seg-btn active" data-pay="cod">💵 کیش آن ڈیلیوری</button>
+            <button type="button" class="seg-btn" data-pay="easypaisa">💚 ایزی پیسہ</button>
+          </div>
+
+          <div id="epCheckoutBox" class="ep-box hidden">
+            <strong>ایزی پیسہ تفصیلات:</strong>
+            <div class="ep-box-row">
+              <div>
+                <div style="font-weight:800;font-size:16px;" class="ltr" id="drawerEpNum">03051685287</div>
+                <div id="drawerEpName">نام: نبیل احمد</div>
+              </div>
+              <button type="button" class="btn btn-wa btn-sm" id="copyEpDrawerBtn">کاپی</button>
+            </div>
+            <div class="field" style="margin:10px 0 0;">
+              <label for="custTid">ٹرانزیکشن آئی ڈی (TID — اگر بھیج دی ہو)</label>
+              <input id="custTid" class="ltr" placeholder="مثلاً 1234567890" />
+            </div>
+          </div>
+
+          <div class="totals-box">
+            <div class="totals-row">
+              <span>سب ٹوٹل</span>
+              <span class="ltr" id="drawerSubtotal">Rs. 0</span>
+            </div>
+            <div class="totals-row">
+              <span>ڈیلیوری چارجز</span>
+              <span class="ltr" id="drawerDelivery">Rs. 0</span>
+            </div>
+            <div class="totals-row grand">
+              <span>کل بل</span>
+              <span class="ltr" id="drawerTotal">Rs. 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <button id="placeOrderBtn" class="btn btn-wa" style="width:100%;" type="button">
+          💬 آرڈر سیو کریں اور واٹس ایپ پر بھیجیں
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div id="successModal" class="modal-overlay hidden">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:48px;margin-bottom:6px;">✅</div>
+      <h2 style="margin:0 0 4px;">آپ کا آرڈر محفوظ ہو گیا!</h2>
+      <p style="color:var(--muted);font-size:13px;margin:0 0 12px;">آرڈر ہسٹری میں آٹو ایڈ ہو چکا ہے۔</p>
+      <div style="background:var(--bg);border-radius:12px;padding:12px;margin-bottom:14px;">
+        <div style="font-size:12px;color:var(--muted);">آرڈر نمبر</div>
+        <div id="successOrderId" class="ltr" style="font-size:22px;font-weight:800;color:var(--brand);">MGFC-1001</div>
+        <div id="successOrderTotal" class="ltr" style="font-weight:700;margin-top:4px;">Rs. 0</div>
+      </div>
+      <a id="successWaLink" class="btn btn-wa" style="width:100%;margin-bottom:8px;" target="_blank" rel="noopener">
+        💬 واٹس ایپ پر آرڈر میسج کھولیں
+      </a>
+      <button id="closeSuccessModalBtn" class="btn btn-outline" style="width:100%;" type="button">بند کریں</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
