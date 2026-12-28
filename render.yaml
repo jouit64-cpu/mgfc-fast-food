@@ -1,8 +1,9 @@
 services:
   - type: web
     name: mgfc-fast-food
-    env: node
+    runtime: node
     plan: free
+    healthCheckPath: /api/health
     buildCommand: "echo 'Zero-dependency build ready'"
     startCommand: "node server.js"
     envVars:
