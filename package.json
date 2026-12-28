@@ -1,0 +1,12 @@
+{
+  "name": "mgfc-fast-food",
+  "version": "1.0.0",
+  "description": "MGFC Fast Food - Online Ordering Web App, Admin History Dashboard & Android APK Backend (Zero-Config, No Firebase Needed)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

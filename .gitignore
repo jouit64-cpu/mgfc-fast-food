@@ -1,0 +1,7 @@
+node_modules/
+data/
+.env
+*.tmp
+.DS_Store
+MGFC-Fast-Food.apk.idsig
+public/assets/thumb_*.jpg
