@@ -715,6 +715,8 @@ function showAdminDashboardUI(infoText) {
   document.getElementById('adminLoginPanel').classList.add('hidden');
   document.getElementById('adminDashboardPanel').classList.remove('hidden');
   document.getElementById('adminModeInfo').textContent = infoText;
+  const warn = document.getElementById('adminCloudWarning');
+  if (warn) warn.classList.toggle('hidden', state.serverMode);
 
   const st = state.adminStats || {};
   document.getElementById('kpiTodayOrders').textContent = st.todayOrders || 0;
